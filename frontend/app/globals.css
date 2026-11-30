@@ -7,3 +7,38 @@
 .loginlayout{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;max-width:1050px;margin:55px auto 80px}.loginintro{padding:25px}.loginintro h1{font:800 clamp(38px,5vw,58px)/1.05 Manrope;letter-spacing:-2px;margin:16px 0}.loginintro p{color:var(--muted);line-height:1.7;max-width:420px}.loginpanel{padding:28px}.loginpanel h2{font:800 25px Manrope;margin:0 0 6px}.loginlabel{display:block;font-size:13px;font-weight:700;margin:20px 0 8px}.logininput{width:100%}.loginsubmit{width:100%;margin-top:12px}.loginerror{margin-top:10px;padding:10px 12px;border-radius:9px;background:#fff0ef;color:#a33b35;font-size:13px}.loginseparator{text-align:center;font-size:10px;letter-spacing:1.3px;color:var(--muted);margin:24px 0 12px}.demoroles{display:grid;gap:9px}.demorole{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px}.demorole.selected{border-color:#68a58a;background:#f3faf5}.demorole span:first-child{display:grid;gap:4px}.demorole small{font-size:11px;color:var(--muted)}.demorole em{font-size:10px;color:var(--green);font-style:normal}
 @media(max-width:650px){.cartitem{grid-template-columns:1fr;gap:8px}.cartcontrols{justify-content:flex-start}}@media(max-width:750px){.loginlayout{grid-template-columns:1fr;margin:20px auto}.loginintro{padding:12px 4px}.loginpanel{padding:20px}}
 
+/* MarketSphere role-specific dashboard styles */
+.role-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 34px;border-radius:20px;background:linear-gradient(115deg,#153f33,#23765b);color:#fff;margin-bottom:20px}
+.role-heading h1{font:800 clamp(27px,3vw,38px)/1.15 Manrope;margin:10px 0 8px;letter-spacing:-1px}
+.role-heading p{margin:0;color:#d2e5dc;line-height:1.5}
+.role-avatar{width:76px;height:76px;border-radius:22px;background:#d6eee1;color:#176b52;display:grid;place-items:center;font:800 34px Manrope;flex:none}
+.role-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.role-stat{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px}
+.role-stat span,.role-stat small{display:block;color:var(--muted);font-size:12px}
+.role-stat b{display:block;font:800 28px Manrope;margin:8px 0 3px}
+.role-panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;margin:16px 0}
+.role-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.role-panel-head h2{font:800 18px Manrope;margin:0 0 5px}
+.role-panel-head p{margin:0;color:var(--muted);font-size:12px}
+.table-wrap{overflow-x:auto}
+.role-table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}
+.role-table th{text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:12px 10px;background:#f7faf7}
+.role-table td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.role-table td small{display:block;color:var(--muted);font-size:10px;margin-top:4px;max-width:240px}
+.stock-badge{display:inline-block;border-radius:99px;background:#e6f4ec;color:#176b52;padding:5px 9px;font-size:10px;font-weight:700;white-space:nowrap}
+.stock-badge.low{background:#fff1e6;color:#a65316}
+.stock-edit{display:flex;gap:6px;align-items:center}
+.stock-edit input{width:72px;border:1px solid var(--line);border-radius:8px;padding:8px}
+.product-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px;background:#f7faf7;border-radius:13px;margin-bottom:18px}
+.product-form label{display:grid;gap:6px;font-size:11px;font-weight:700}
+.product-form input,.product-form select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#fff}
+.product-form button{align-self:end}
+.role-alert{display:flex;justify-content:space-between;gap:15px;padding:12px 15px;border-radius:11px;margin:12px 0;font-size:12px}
+.role-alert.error{background:#fff0ef;color:#a33b35}.role-alert.success{background:#e8f5ed;color:#176b52}
+.role-alert button{border:0;background:transparent;font-size:18px;color:inherit}
+.role-note{font-size:11px;line-height:1.6;color:var(--muted);padding:8px 2px}
+.role-error{max-width:650px;margin:80px auto;text-align:center}.role-error h1{font:800 25px Manrope}.role-error p{color:var(--muted)}
+.delta{font-weight:700;color:#176b52}.delta.negative{color:#a65316}
+@media(max-width:850px){.role-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.role-heading{padding:22px;align-items:flex-start}.role-avatar{width:54px;height:54px;border-radius:16px}.role-panel{padding:14px}.role-panel-head{align-items:flex-start;flex-direction:column}.product-form{grid-template-columns:1fr}.role-stats{gap:8px}.role-stat{padding:13px}.role-stat b{font-size:23px}.topright .pill:first-child{display:none}}
+

@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: marketsphere
+      POSTGRES_PASSWORD: marketsphere
+      POSTGRES_DB: marketsphere
+    ports: ["5435:5432"]
+    volumes: ["marketsphere_pg:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marketsphere -d marketsphere"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    ports: ["6382:6379"]
+    volumes: ["marketsphere_redis:/data"]
+volumes:
+  marketsphere_pg:
+  marketsphere_redis:

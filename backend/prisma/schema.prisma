@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  SELLER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(CUSTOMER)
+  products     Product[]
+  orders       Order[]
+  createdAt    DateTime  @default(now())
+}
+
+model Product {
+  id          String          @id @default(cuid())
+  title       String
+  description String
+  category    String
+  price       Decimal         @db.Decimal(10, 2)
+  stock       Int
+  image       String?
+  sellerId    String
+  seller      User            @relation(fields: [sellerId], references: [id])
+  items       OrderItem[]
+  movements   StockMovement[]
+  active      Boolean         @default(true)
+  createdAt   DateTime        @default(now())
+  @@index([category, active])
+}
+
+model Order {
+  id         String      @id @default(cuid())
+  customerId String
+  customer   User        @relation(fields: [customerId], references: [id])
+  status     OrderStatus @default(PENDING)
+  total      Decimal     @db.Decimal(10, 2)
+  paymentRef String?     @unique
+  items      OrderItem[]
+  createdAt  DateTime    @default(now())
+  @@index([customerId, createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  unitPrice Decimal @db.Decimal(10, 2)
+}
+
+model StockMovement {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  delta     Int
+  reason    String
+  reference String?
+  createdAt DateTime @default(now())
+  @@index([productId, createdAt])
+}

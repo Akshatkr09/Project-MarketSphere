@@ -1,4 +1,4 @@
-name: MarketSphere CI
+﻿name: MarketSphere CI
 on:
   push:
     branches: [main]
@@ -12,7 +12,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - run: npm install
       - run: npm run build --workspace backend
       - run: npm test --workspace backend
